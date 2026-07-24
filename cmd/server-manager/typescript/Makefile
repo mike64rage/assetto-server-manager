@@ -1,5 +1,5 @@
 deps:
-	npm install
+	npm install --legacy-peer-deps
 
 build: deps
 	./node_modules/.bin/gulp build

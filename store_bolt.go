@@ -291,6 +291,8 @@ func (rs *BoltStore) serverOptionsBucket(tx *bbolt.Tx) (*bbolt.Bucket, error) {
 }
 
 func (rs *BoltStore) UpsertServerOptions(so *GlobalServerConfig) error {
+	_ = so.CSPExtraOptions.Write()
+
 	return rs.db.Update(func(tx *bbolt.Tx) error {
 		bkt, err := rs.serverOptionsBucket(tx)
 
@@ -331,8 +333,13 @@ func (rs *BoltStore) LoadServerOptions() (*GlobalServerConfig, error) {
 	})
 
 	if err == bbolt.ErrBucketNotFound {
+		_ = so.CSPExtraOptions.Read()
 		// no server options created yet, apply defaults
 		return so, rs.UpsertServerOptions(so)
+	}
+
+	if err == nil {
+		_ = so.CSPExtraOptions.Read()
 	}
 
 	return so, err

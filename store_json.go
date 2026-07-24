@@ -285,6 +285,7 @@ func (rs *JSONStore) ListEntrants() ([]*Entrant, error) {
 }
 
 func (rs *JSONStore) UpsertServerOptions(so *GlobalServerConfig) error {
+	_ = so.CSPExtraOptions.Write()
 	return rs.encodeFile(rs.base, serverOptionsFile, so)
 }
 
@@ -295,10 +296,15 @@ func (rs *JSONStore) LoadServerOptions() (*GlobalServerConfig, error) {
 
 	if os.IsNotExist(err) {
 		defaultConfig := ConfigIniDefault()
+		_ = defaultConfig.GlobalServerConfig.CSPExtraOptions.Read()
 
 		return &defaultConfig.GlobalServerConfig, rs.UpsertServerOptions(&defaultConfig.GlobalServerConfig)
 	} else if err != nil {
 		return nil, err
+	}
+
+	if out != nil {
+		_ = out.CSPExtraOptions.Read()
 	}
 
 	return out, err
