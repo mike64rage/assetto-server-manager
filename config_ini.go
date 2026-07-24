@@ -227,6 +227,8 @@ type GlobalServerConfig struct {
 	// Messages
 	ContentManagerWelcomeMessage string `ini:"-" show:"-"`
 	ServerJoinMessage            string `ini:"-" show:"-"`
+
+	CSPExtraOptions CSPExtraOptions `ini:"-"`
 }
 
 func (gsc GlobalServerConfig) GetName() string {
